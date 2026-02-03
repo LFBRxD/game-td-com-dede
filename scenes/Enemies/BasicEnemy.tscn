@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://basic_enemy_001"]
+
+[ext_resource type="Script" path="res://scripts/Enemy/Enemy.gd" id="1_0"]
+
+[node name="BasicEnemy" type="CharacterBody3D"]
+script = ExtResource("1_0")
+max_health = 100.0
+speed = 2.0
+reward = 5

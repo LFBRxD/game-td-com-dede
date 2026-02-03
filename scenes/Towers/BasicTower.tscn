@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://drkg0vcruq0c0"]
+
+[ext_resource type="Script" uid="uid://da5nj2th43cxo" path="res://scripts/Tower/Tower.gd" id="1_0"]
+
+[node name="BasicTower" type="Node3D" unique_id=1271584841]
+script = ExtResource("1_0")
+damage = 200.0

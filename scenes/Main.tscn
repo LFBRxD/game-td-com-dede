@@ -1,0 +1,67 @@
+[gd_scene load_steps=7 format=3 uid="uid://main_scene_new"]
+
+[ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_0"]
+[ext_resource type="Script" path="res://scripts/Grid/GridManager.gd" id="2_0"]
+[ext_resource type="Script" path="res://scripts/Path/PathManager.gd" id="3_0"]
+[ext_resource type="Script" path="res://scripts/Tower/TowerManager.gd" id="4_0"]
+[ext_resource type="Script" path="res://scripts/Enemy/EnemyManager.gd" id="5_0"]
+[ext_resource type="PackedScene" path="res://scenes/UI/GameUI.tscn" id="6_0"]
+
+[sub_resource type="PlaneMesh" id="1_ground_mesh"]
+size = Vector2(1, 1)
+
+[sub_resource type="BoxShape3D" id="2_ground_shape"]
+size = Vector3(1, 1, 1)
+
+[node name="Main" type="Node3D"]
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("1_0")
+starting_currency = 100
+currency_per_kill = 5
+max_waves = 10
+
+[node name="GridManager" type="Node3D" parent="."]
+script = ExtResource("2_0")
+grid_size = Vector2i(10, 10)
+cell_size = 2.0
+
+[node name="PathManager" type="Node3D" parent="."]
+script = ExtResource("3_0")
+path_height = 0.5
+
+[node name="Path3D" type="Path3D" parent="PathManager"]
+
+[node name="TowerManager" type="Node" parent="."]
+script = ExtResource("4_0")
+
+[node name="EnemyManager" type="Node" parent="."]
+script = ExtResource("5_0")
+spawn_delay = 0.5
+enemies_per_wave_base = 5
+wave_multiplier = 1.2
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 15, 15)
+fov = 60.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
+
+[node name="GameUI" parent="." instance=ExtResource("6_0")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, -0.5, 0)
+mesh = SubResource("1_ground_mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, -0.5, 0)
+shape = SubResource("2_ground_shape")

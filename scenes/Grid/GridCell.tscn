@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bq8x7k3m4n5o6"]
+
+[ext_resource type="Script" path="res://scripts/Grid/GridCell.gd" id="1_0"]
+
+[node name="GridCell" type="Area3D"]
+script = ExtResource("1_0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]

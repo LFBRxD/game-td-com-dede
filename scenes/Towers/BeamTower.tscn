@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cqxyb2oy44qio"]
+
+[ext_resource type="Script" uid="uid://da5nj2th43cxo" path="res://scripts/Tower/Tower.gd" id="1_0"]
+
+[node name="BeamTower" type="Node3D" unique_id=2022316545]
+script = ExtResource("1_0")
+tower_name = "Beam Tower"
+attack_type = 1
+damage = 515.0
+attack_range = 6.0
+attack_cooldown = 0.8
+cost = 75
+sell_value = 37
