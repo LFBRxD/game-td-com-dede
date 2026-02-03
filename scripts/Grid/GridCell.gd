@@ -124,6 +124,10 @@ func update_visual():
 
 
 func _on_input_event(_camera: Node, event: InputEvent, _position: Vector3, _normal: Vector3, _shape_idx: int):
+	# Ignorar eventos se o botão direito estiver pressionado (rotação da câmera)
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		return
+	
 	# Log para qualquer evento recebido
 	if event is InputEventMouseButton:
 		print("GridCell: [EVENTO] Mouse button - pressed: ", event.pressed, " button: ", event.button_index, " célula: (", cell_coordinates.x, ", ", cell_coordinates.y, ")")

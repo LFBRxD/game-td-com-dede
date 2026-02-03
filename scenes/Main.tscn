@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/Tower/TowerManager.gd" id="4_0"]
 [ext_resource type="Script" path="res://scripts/Enemy/EnemyManager.gd" id="5_0"]
 [ext_resource type="PackedScene" path="res://scenes/UI/GameUI.tscn" id="6_0"]
+[ext_resource type="Script" path="res://scripts/Camera/OrbitalCamera.gd" id="7_0"]
 
 [sub_resource type="PlaneMesh" id="1_ground_mesh"]
 size = Vector2(1, 1)
@@ -44,6 +45,12 @@ wave_multiplier = 1.2
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 15, 15)
 fov = 60.0
+script = ExtResource("7_0")
+target_center = Vector3(0, 0, 0)
+distance = 20.0
+min_angle = 10.0
+max_angle = 80.0
+rotation_speed = 2.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
