@@ -14,6 +14,8 @@ signal tower_sold
 
 @export var tower_name: String = "Basic Tower"
 @export var attack_type: AttackType = AttackType.PROJECTILE
+@export var projectile_type: Projectile.ProjectileType = Projectile.ProjectileType.ALL
+@export var ammo_model: String = ""  # Modelo GLB de munição (ex: "weapon-ammo-arrow.glb")
 @export var damage: float = 10.0
 @export var attack_range: float = 5.0
 @export var attack_cooldown: float = 1.0
@@ -157,7 +159,16 @@ func attack_with_projectile():
 	var projectile = projectile_scene.instantiate()
 	get_tree().current_scene.add_child(projectile)
 	projectile.global_position = attack_point.global_position
-	projectile.setup(current_target, damage)
+	# Configurar tipo de projétil
+	if projectile is Projectile:
+		var proj = projectile as Projectile
+		proj.projectile_type = projectile_type
+		proj.ammo_model = ammo_model  # Passar modelo de munição
+		proj.setup(current_target, damage)
+	else:
+		# Se não for Projectile, tentar setup direto
+		if projectile.has_method("setup"):
+			projectile.setup(current_target, damage)
 
 func attack_with_beam():
 	if not beam_scene:
@@ -167,30 +178,47 @@ func attack_with_beam():
 	
 	var beam = beam_scene.instantiate()
 	add_child(beam)
-	beam.setup(attack_point, current_target, damage)
+	# Configurar tipo de beam
+	if beam is Beam:
+		var beam_obj = beam as Beam
+		beam_obj.projectile_type = projectile_type
+		beam_obj.setup(attack_point, current_target, damage)
+	else:
+		# Se não for Beam, tentar setup direto
+		if beam.has_method("setup"):
+			beam.setup(attack_point, current_target, damage)
 
 func create_basic_projectile():
 	# Projétil básico para MVP
 	var projectile = Projectile.new()
 	get_tree().current_scene.add_child(projectile)
 	projectile.global_position = attack_point.global_position
+	projectile.projectile_type = projectile_type
+	projectile.ammo_model = ammo_model  # Passar modelo de munição
 	projectile.setup(current_target, damage)
 
 func create_basic_beam():
 	# Beam básico para MVP
 	var beam = Beam.new()
 	add_child(beam)
+	beam.projectile_type = projectile_type
 	beam.setup(attack_point, current_target, damage)
 
 func _on_enemy_entered(body: Node):
-	if body is Enemy and not current_target:
-		current_target = body
-	elif body is Enemy and current_target:
-		# Verificar se o novo inimigo está mais próximo
-		var new_distance = global_position.distance_to(body.global_position)
-		var current_distance = global_position.distance_to(current_target.global_position)
-		if new_distance < current_distance:
+	if body is Enemy:
+		var enemy = body as Enemy
+		# Verificar se a torre pode atingir este tipo de inimigo
+		if not can_target_enemy_type(enemy.enemy_type):
+			return
+		
+		if not current_target:
 			current_target = body
+		else:
+			# Verificar se o novo inimigo está mais próximo
+			var new_distance = global_position.distance_to(body.global_position)
+			var current_distance = global_position.distance_to(current_target.global_position)
+			if new_distance < current_distance:
+				current_target = body
 
 func _on_enemy_exited(body: Node):
 	if body == current_target:
@@ -209,9 +237,27 @@ func get_nearest_enemy() -> Node:
 	
 	for enemy in enemies:
 		if enemy is Enemy:
+			var enemy_obj = enemy as Enemy
+			# Verificar se a torre pode atingir este tipo de inimigo
+			if not can_target_enemy_type(enemy_obj.enemy_type):
+				continue
+			
 			var distance = global_position.distance_to(enemy.global_position)
 			if distance < nearest_distance:
 				nearest_distance = distance
 				nearest = enemy
 	
 	return nearest
+
+func can_target_enemy_type(enemy_type: Enemy.EnemyType) -> bool:
+	# Verificar se a torre pode atingir este tipo de inimigo
+	match projectile_type:
+		Projectile.ProjectileType.ALL:
+			return true
+		Projectile.ProjectileType.TERRESTRE:
+			return (enemy_type == Enemy.EnemyType.TERRESTRE)
+		Projectile.ProjectileType.VOADOR:
+			return (enemy_type == Enemy.EnemyType.VOADOR)
+		Projectile.ProjectileType.SUBMERSO:
+			return (enemy_type == Enemy.EnemyType.SUBMERSO)
+	return false

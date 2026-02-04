@@ -387,6 +387,8 @@ func create_tower(tower_type: String) -> Node:
 				var tower = Tower.new()
 				tower.tower_name = "Basic Tower"
 				tower.attack_type = Tower.AttackType.PROJECTILE
+				tower.projectile_type = Projectile.ProjectileType.ALL
+				tower.ammo_model = "weapon-ammo-bullet.glb"  # Bala padrão
 				tower.damage = 10.0
 				tower.attack_range = 5.0
 				tower.attack_cooldown = 1.0

@@ -3,9 +3,16 @@ class_name Enemy
 
 ## Inimigo base que segue o caminho A > B
 
+enum EnemyType {
+	TERRESTRE,  # Inimigo terrestre (no chão)
+	VOADOR,     # Inimigo voador (no ar)
+	SUBMERSO    # Inimigo submerso (água/terra)
+}
+
 signal enemy_killed(enemy: Enemy)
 signal enemy_reached_end(enemy: Enemy)
 
+@export var enemy_type: EnemyType = EnemyType.TERRESTRE
 @export var max_health: float = 100.0
 @export var speed: float = 2.0
 @export var reward: int = 5
@@ -45,14 +52,41 @@ func create_placeholder_mesh():
 	mesh_instance.mesh = cube
 	
 	var material = StandardMaterial3D.new()
-	material.albedo_color = Color(0.8, 0.1, 0.1)  # Vermelho mais escuro
+	# Cor diferente baseada no tipo de inimigo
+	match enemy_type:
+		EnemyType.TERRESTRE:
+			material.albedo_color = Color(0.8, 0.1, 0.1)  # Vermelho - terrestre
+		EnemyType.VOADOR:
+			material.albedo_color = Color(0.1, 0.1, 0.8)  # Azul - voador
+		EnemyType.SUBMERSO:
+			material.albedo_color = Color(0.1, 0.8, 0.8)  # Ciano - submerso
+	
 	material.emission_enabled = true
-	material.emission = Color(0.3, 0.0, 0.0, 1.0)  # Brilho sutil
+	match enemy_type:
+		EnemyType.TERRESTRE:
+			material.emission = Color(0.3, 0.0, 0.0, 1.0)  # Brilho vermelho
+		EnemyType.VOADOR:
+			material.emission = Color(0.0, 0.0, 0.3, 1.0)  # Brilho azul
+		EnemyType.SUBMERSO:
+			material.emission = Color(0.0, 0.3, 0.3, 1.0)  # Brilho ciano
+	
 	material.metallic = 0.2
 	material.roughness = 0.6
 	mesh_instance.material_override = material
 	
 	enemy_mesh.add_child(mesh_instance)
+	
+	# Ajustar altura baseada no tipo
+	match enemy_type:
+		EnemyType.VOADOR:
+			# Voadores ficam mais alto
+			enemy_mesh.position.y = 1.5
+		EnemyType.SUBMERSO:
+			# Submersos ficam mais baixo
+			enemy_mesh.position.y = -0.3
+		_:
+			# Terrestres no chão
+			enemy_mesh.position.y = 0.0
 	
 	# Adicionar indicador de direção
 	create_direction_indicator()
@@ -88,6 +122,15 @@ func _physics_process(delta):
 	
 	var target_pos = path_mgr.get_position_at_progress(path_progress)
 	var direction = path_mgr.get_direction_at_progress(path_progress)
+	
+	# Ajustar altura baseada no tipo
+	match enemy_type:
+		EnemyType.VOADOR:
+			target_pos.y = 1.5  # Voadores voam acima do chão
+		EnemyType.SUBMERSO:
+			target_pos.y = -0.3  # Submersos ficam abaixo do chão
+		_:
+			target_pos.y = 0.0  # Terrestres no chão
 	
 	global_position = target_pos
 	

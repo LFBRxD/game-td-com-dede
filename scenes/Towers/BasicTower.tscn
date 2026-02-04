@@ -4,4 +4,4 @@
 
 [node name="BasicTower" type="Node3D" unique_id=1271584841]
 script = ExtResource("1_0")
-damage = 200.0
+damage = 60.0

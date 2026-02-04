@@ -1,9 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://basic_enemy_001"]
+[gd_scene format=3 uid="uid://dg8we7jci60mm"]
 
-[ext_resource type="Script" path="res://scripts/Enemy/Enemy.gd" id="1_0"]
+[ext_resource type="Script" uid="uid://cw0mtfr4h7crc" path="res://scripts/Enemy/Enemy.gd" id="1_0"]
+[ext_resource type="PackedScene" uid="uid://1o4p6c6b4wrg" path="res://assets/torreDeGelo/Meshy_AI_Animation_Walking_withSkin.fbx" id="2_brmrt"]
 
-[node name="BasicEnemy" type="CharacterBody3D"]
+[node name="BasicEnemy" type="CharacterBody3D" unique_id=1356464107]
 script = ExtResource("1_0")
-max_health = 100.0
-speed = 2.0
-reward = 5
+
+[node name="Meshy_AI_Animation_Walking_withSkin" parent="." unique_id=104979028 instance=ExtResource("2_brmrt")]
+transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 0, 0.21064115, 0)

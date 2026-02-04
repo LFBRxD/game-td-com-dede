@@ -1,74 +1,58 @@
-[gd_scene load_steps=7 format=3 uid="uid://main_scene_new"]
+[gd_scene format=3 uid="uid://bw1ekcakfx1w5"]
 
-[ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_0"]
-[ext_resource type="Script" path="res://scripts/Grid/GridManager.gd" id="2_0"]
-[ext_resource type="Script" path="res://scripts/Path/PathManager.gd" id="3_0"]
-[ext_resource type="Script" path="res://scripts/Tower/TowerManager.gd" id="4_0"]
-[ext_resource type="Script" path="res://scripts/Enemy/EnemyManager.gd" id="5_0"]
-[ext_resource type="PackedScene" path="res://scenes/UI/GameUI.tscn" id="6_0"]
+[ext_resource type="Script" uid="uid://cxh3kcrqauv6m" path="res://scripts/GameManager.gd" id="1_0"]
+[ext_resource type="Script" uid="uid://bknlkv3sqlr7y" path="res://scripts/Grid/GridManager.gd" id="2_0"]
+[ext_resource type="Script" uid="uid://c0tvu2nmla4yh" path="res://scripts/Path/PathManager.gd" id="3_0"]
+[ext_resource type="Script" uid="uid://dl5ovohklpiqv" path="res://scripts/Tower/TowerManager.gd" id="4_0"]
+[ext_resource type="Script" uid="uid://dq24k283yxdwf" path="res://scripts/Enemy/EnemyManager.gd" id="5_0"]
+[ext_resource type="PackedScene" uid="uid://d1e2f3g4h5i6" path="res://scenes/UI/GameUI.tscn" id="6_0"]
 [ext_resource type="Script" path="res://scripts/Camera/OrbitalCamera.gd" id="7_0"]
+[ext_resource type="Script" uid="uid://c7olx2bu53if4" path="res://scripts/Grid/MapDecorator.gd" id="8_0"]
 
 [sub_resource type="PlaneMesh" id="1_ground_mesh"]
 size = Vector2(1, 1)
 
 [sub_resource type="BoxShape3D" id="2_ground_shape"]
-size = Vector3(1, 1, 1)
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=383279072]
 
-[node name="GameManager" type="Node" parent="."]
+[node name="GameManager" type="Node" parent="." unique_id=1480866457]
 script = ExtResource("1_0")
-starting_currency = 100
-currency_per_kill = 5
-max_waves = 10
 
-[node name="GridManager" type="Node3D" parent="."]
+[node name="GridManager" type="Node3D" parent="." unique_id=431294251]
 script = ExtResource("2_0")
-grid_size = Vector2i(10, 10)
-cell_size = 2.0
 
-[node name="PathManager" type="Node3D" parent="."]
+[node name="MapDecorator" type="Node3D" parent="." unique_id=987654321]
+script = ExtResource("8_0")
+
+[node name="PathManager" type="Node3D" parent="." unique_id=1968112925]
 script = ExtResource("3_0")
-path_height = 0.5
 
-[node name="Path3D" type="Path3D" parent="PathManager"]
+[node name="Path3D" type="Path3D" parent="PathManager" unique_id=221581240]
 
-[node name="TowerManager" type="Node" parent="."]
+[node name="TowerManager" type="Node" parent="." unique_id=1328743461]
 script = ExtResource("4_0")
 
-[node name="EnemyManager" type="Node" parent="."]
+[node name="EnemyManager" type="Node" parent="." unique_id=1521631153]
 script = ExtResource("5_0")
-spawn_delay = 0.5
-enemies_per_wave_base = 5
-wave_multiplier = 1.2
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1708287055]
 transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 15, 15)
 fov = 60.0
+near = 0.007
 script = ExtResource("7_0")
-target_center = Vector3(0, 0, 0)
-distance = 20.0
-min_angle = 10.0
-max_angle = 80.0
-rotation_speed = 2.0
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=795423607]
 transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
 
-[node name="GameUI" parent="." instance=ExtResource("6_0")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="GameUI" parent="." unique_id=89768425 instance=ExtResource("6_0")]
 
-[node name="Ground" type="StaticBody3D" parent="."]
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1402514213]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=31486182]
 transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, -0.5, 0)
 mesh = SubResource("1_ground_mesh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=482498202]
 transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, -0.5, 0)
 shape = SubResource("2_ground_shape")

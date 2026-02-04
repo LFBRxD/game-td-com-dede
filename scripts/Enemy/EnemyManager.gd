@@ -10,6 +10,11 @@ signal all_enemies_spawned
 @export var spawn_delay: float = 0.5
 @export var enemies_per_wave_base: int = 5
 @export var wave_multiplier: float = 1.2
+@export var enemy_type_distribution: Dictionary = {
+	Enemy.EnemyType.TERRESTRE: 0.6,  # 60% terrestres
+	Enemy.EnemyType.VOADOR: 0.3,      # 30% voadores
+	Enemy.EnemyType.SUBMERSO: 0.1    # 10% submersos
+}
 
 var current_wave: int = 0
 var enemies_to_spawn: int = 0
@@ -57,6 +62,9 @@ func spawn_enemy():
 	var enemy = enemy_scene.instantiate() as Enemy
 	get_tree().current_scene.add_child(enemy)
 	
+	# Definir tipo aleatório baseado na distribuição
+	enemy.enemy_type = get_random_enemy_type()
+	
 	# Posicionar no início do caminho
 	enemy.global_position = path_mgr.get_position_at_progress(0.0)
 	enemy.path_progress = 0.0
@@ -75,6 +83,20 @@ func spawn_enemy():
 		is_spawning = false
 		all_enemies_spawned.emit()
 
+func get_random_enemy_type() -> Enemy.EnemyType:
+	# Gerar tipo aleatório baseado na distribuição
+	var rand = randf()
+	var cumulative = 0.0
+	
+	for type in [Enemy.EnemyType.TERRESTRE, Enemy.EnemyType.VOADOR, Enemy.EnemyType.SUBMERSO]:
+		var probability = enemy_type_distribution.get(type, 0.0)
+		cumulative += probability
+		if rand <= cumulative:
+			return type
+	
+	# Fallback: terrestre
+	return Enemy.EnemyType.TERRESTRE
+
 func create_basic_enemy():
 	var path_mgr = path_manager as PathManager
 	if not path_mgr:
@@ -82,6 +104,10 @@ func create_basic_enemy():
 	
 	var enemy = Enemy.new()
 	get_tree().current_scene.add_child(enemy)
+	
+	# Definir tipo aleatório baseado na distribuição
+	enemy.enemy_type = get_random_enemy_type()
+	
 	enemy.global_position = path_mgr.get_position_at_progress(0.0)
 	enemy.path_progress = 0.0
 	
